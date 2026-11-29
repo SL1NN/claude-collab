@@ -31,6 +31,8 @@ Projektregeln wie Versionserhöhung oder Changelog gelten dafür nicht.
 - Wer während einer `[auto]`-Aufgabe auf eine echte Entscheidungsfrage stößt: Frage in die Aufgabe schreiben,
   Aufgabe auf `[ask]` setzen, Claim freigeben, Handoff aktualisieren.
 - Neue Erkenntnisse/Folgearbeiten als neue Aufgabe mit nächster freier ID `T-<n>` eintragen.
+- Neue Wünsche des Nutzers ("lass uns X einbauen") werden **immer zuerst** als Aufgabe(n) in `TASKS.md` eingetragen
+  und gepusht, bevor jemand daran arbeitet. Sonst sehen andere Instanzen nicht, dass es die Arbeit gibt.
 
 ## Verwaiste Claims
 

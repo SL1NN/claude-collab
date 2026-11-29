@@ -9,7 +9,7 @@ argument-hint: "T-<n>"
 Deine Instanz-ID steht im SessionStart-Kontext ("Deine Instanz-ID"). Fehlt sie, nimm `<git user.name>@<hostname>`.
 
 1. `git pull --ff-only`. Schlägt das fehl: dem Nutzer melden und stoppen.
-2. Aufgabe in `.collab/TASKS.md` finden. Stoppen und melden, wenn:
+2. Aufgabe in `.collab/TASKS.md` finden. Steht sie dort noch nicht (neuer Wunsch): erst `/collab:task`. Stoppen und melden, wenn:
    - sie nicht existiert oder schon erledigt ist,
    - sie `[ask]` ist (außer der Nutzer hat die offene Frage gerade in diesem Chat beantwortet: dann Antwort in
      die Aufgabe schreiben, auf `[auto]` setzen und weitermachen),

@@ -108,6 +108,7 @@ function sessionStart(input) {
   lines.push(`Deine Instanz-ID: \`${me}\`. Deine Claim-Datei: \`.collab/claims/${me}.md\`.`);
   if (!pulled) lines.push('WARNUNG: `git pull --ff-only` ist fehlgeschlagen (offline oder divergiert). Claims anderer Instanzen sind evtl. nicht aktuell. Vor dem Claimen manuell synchronisieren.');
   lines.push('Halte dich an `.collab/RULES.md`. Vor jeder Code-Änderung: Aufgabe claimen (/collab:claim oder /collab:next). Vor dem Aufhören: /collab:handoff oder /collab:done.');
+  lines.push('Neue Arbeitswünsche des Nutzers ("lass uns X einbauen", "als Nächstes Y", "mach Z"), die nicht schon als Aufgabe in TASKS.md stehen: NICHT direkt coden. Erst mit /collab:task als Aufgabe(n) eintragen, in unabhängige Aufgaben zerlegt, und pushen. Will der Nutzer sofort loslegen, danach die erste Aufgabe claimen und bearbeiten.');
   lines.push('');
   lines.push('## Aktive Claims anderer Instanzen');
   if (!others.length) lines.push('- keine');
@@ -156,7 +157,7 @@ function preEdit(input) {
   const own = claims.find((c) => c.id === me || c.instance === me);
   if (!own) {
     out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'ask',
-      permissionDecisionReason: `collab: Du hast keinen Claim (\`.collab/claims/${me}.md\`). Erst eine Aufgabe claimen (/collab:claim), dann editieren.` } });
+      permissionDecisionReason: `collab: Du hast keinen Claim (\`.collab/claims/${me}.md\`). Erst eine Aufgabe claimen (/collab:claim), dann editieren. Steht die Arbeit noch nicht in TASKS.md: zuerst /collab:task.` } });
     return;
   }
   if (!own.paths.some((p) => pathMatches(rel, p))) {

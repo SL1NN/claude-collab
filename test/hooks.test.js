@@ -58,6 +58,7 @@ test('session-start lists claims, open tasks and handoff', () => {
   assert.match(ctx, /T-2 \[ask\] B$/m);
   assert.doesNotMatch(ctx, /T-0/);
   assert.match(ctx, /Stand X/);
+  assert.match(ctx, /NICHT direkt coden/);
 });
 
 test('session-start suggests init in repo without .collab', () => {
