@@ -142,8 +142,8 @@ function preEdit(input) {
   if (!root || !fs.existsSync(path.join(root, '.collab'))) return;
   const rel = path.relative(root, path.resolve(input.cwd || process.cwd(), file)).replace(/\\/g, '/');
   if (rel.startsWith('..')) return;
-  // Shared coordination files are edited by everyone through the skills.
-  if (rel.startsWith('.collab/')) return;
+  // Shared coordination/rule files are edited by everyone through the skills (init edits CLAUDE.md without a claim).
+  if (rel.startsWith('.collab/') || rel === 'CLAUDE.md') return;
 
   const me = instanceId(root, input.session_id);
   const claims = loadClaims(root);

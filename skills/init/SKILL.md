@@ -12,12 +12,16 @@ Hinweise des Nutzers: $ARGUMENTS
 1. **Prüfen:** Ist das Arbeitsverzeichnis ein Git-Repo mit Remote? Wenn nein: dem Nutzer sagen und stoppen.
    Existiert `.collab/` schon: nichts überschreiben, nur fehlende Dateien ergänzen und berichten.
    Uncommittete Änderungen vorhanden: dem Nutzer melden und fragen, ob trotzdem weiter.
+   Keine Git-Identität (`git config user.email` leer): dem Nutzer melden und fragen, welche er nutzen will.
+   Läuft die Sitzung ohne Nutzer, für den einen Commit `git -c user.name=… -c user.email=…` mit dem Autor des
+   letzten Commits nutzen und die Config nicht ändern.
 2. **Projekt verstehen** (bei bestehenden Projekten): README, Build-/Test-Konfiguration, Ordnerstruktur,
    vorhandene `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING.md`, offene GitHub-Issues (`gh issue list`, falls verfügbar),
    `TODO`/`FIXME` im Code. Nur so tief wie nötig.
 3. **Dateien anlegen:**
-   - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären oder
-     den Default lassen und das im Bericht sagen.
+   - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären, oder
+     (ohne Nutzer) den Default lassen und das im Bericht sagen. Den `<!-- Anpassen … -->`-Kommentar entfernen,
+     sobald die Regel feststeht; sonst stehen lassen.
    - `.collab/TASKS.md` aus `templates/TASKS.md`, gefüllt mit den gefundenen Aufgaben (Schritt 4).
    - `.collab/HANDOFF.md` aus `templates/HANDOFF.md`, "Projektstand" mit dem füllen, was du in Schritt 2
      gelernt hast (Build, Tests, bekannte Baustellen). Kurz.
@@ -33,4 +37,4 @@ Hinweise des Nutzers: $ARGUMENTS
    erlaubt: Branch `collab/init` und PR.
 6. **Bericht:** angelegte Dateien, Anzahl Aufgaben [auto]/[ask], offene Fragen an den Nutzer, und dass jeder
    weitere Account das Plugin installieren muss:
-   `/plugin marketplace add SL1NN/collab`, dann `/plugin install collab@collab`.
+   `/plugin marketplace add SL1NN/claude-collab`, dann `/plugin install collab@collab`.

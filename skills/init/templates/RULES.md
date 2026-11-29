@@ -19,6 +19,9 @@ Projektspezifische Regeln (Stil, Tests, Architektur) stehen in `CLAUDE.md`.
 6. **Unterbrechen:** `HANDOFF.md` aktualisieren (Stand, nächster Schritt) und pushen. Claim bleibt,
    bis die Aufgabe fertig ist oder bewusst freigegeben wird.
 
+Commits, die nur `.collab/` ändern (Claims, Aufgaben, Handoff), sind Koordination und keine Projektänderung:
+Projektregeln wie Versionserhöhung oder Changelog gelten dafür nicht.
+
 ## Aufgaben-Kennzeichnung
 
 - `[auto]`: Ziel und Abnahmekriterium sind klar. Darf ohne Rückfrage autonom erledigt werden.

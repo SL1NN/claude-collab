@@ -74,6 +74,7 @@ test('pre-edit: foreign claim asks, no own claim asks, own path silent, outside 
   // stale foreign claim does not protect its paths
   assert.match(edit('src/ghost/x.js').hookSpecificOutput.permissionDecisionReason, /keinen Claim/);
   assert.strictEqual(edit('.collab/TASKS.md'), null);
+  assert.strictEqual(edit('CLAUDE.md'), null);
 
   fs.writeFileSync(path.join(repo, '.collab', 'claims', ME + '.md'), claim('T-3 C', ['src/b/']));
   assert.strictEqual(edit('src/b/g.js'), null);
