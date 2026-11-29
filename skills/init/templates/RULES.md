@@ -49,7 +49,7 @@ Datei umbenennen auf die eigene Instanz-ID, Felder aktualisieren, `HANDOFF.md` d
 Dateien, die fast jede Aufgabe ändern würde (Versionsnummer, Changelog). Sie werden **nie auf einem Arbeits-Branch**
 geändert und nie geclaimt, sonst blockieren sich parallele Aufgaben und jeder zweite PR hat einen Konflikt.
 Stattdessen steht im PR `Version: patch|minor|major` (bzw. der Changelog-Text), und erhöht wird erst **nach dem
-Merge** auf dem Haupt-Branch, ein eigener Commit pro gemergtem PR (`/collab:merge` macht das automatisch).
+Merge** auf dem Haupt-Branch: Merge und Versions-Commit gehen in einem Push raus (`/collab:merge` macht das so).
 
 <!-- Von /collab:init aus den Projektregeln befüllt. Leer = keine Release-Dateien. -->
 - keine
