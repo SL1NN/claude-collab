@@ -129,6 +129,7 @@ test('pre-edit in a non-collab repo outside the start folder suggests init once'
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-plain-'));
   execFileSync('git', ['init', '-q'], { cwd: repo });
   const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-start-'));
+  assert.strictEqual(run('pre-edit', { cwd: elsewhere, tool_input: { file_path: path.join(repo, '.collab', 'RULES.md') } }), null); // init itself
   const edit = () => run('pre-edit', { cwd: elsewhere, tool_input: { file_path: path.join(repo, 'a.txt') } });
   const first = edit().hookSpecificOutput;
   assert.match(first.additionalContext, /noch nicht für collab eingerichtet.*collab:init/);

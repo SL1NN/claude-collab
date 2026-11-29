@@ -16,7 +16,8 @@ Hinweise des Nutzers: $ARGUMENTS
    Uncommittete Änderungen vorhanden: dem Nutzer melden und fragen, ob trotzdem weiter.
    Keine Git-Identität (`git config user.email` leer): dem Nutzer melden und fragen, welche er nutzen will.
    Läuft die Sitzung ohne Nutzer, für den einen Commit `git -c user.name=… -c user.email=…` mit dem Autor des
-   letzten Commits nutzen und die Config nicht ändern.
+   letzten Commits nutzen (leeres Repo: GitHub-Noreply-Adresse aus
+   `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`) und die Config nicht ändern.
 2. **Projekt verstehen** (bei bestehenden Projekten): README, Build-/Test-Konfiguration, Ordnerstruktur,
    vorhandene `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING.md`, offene GitHub-Issues (`gh issue list`, falls verfügbar),
    `TODO`/`FIXME` im Code. Nur so tief wie nötig.
@@ -26,7 +27,9 @@ Hinweise des Nutzers: $ARGUMENTS
    Projektregeln, klar als "vereinbart, noch kein Code" markiert) und für die ersten Aufgaben, z. B.
    `T-1 [auto] Projektgerüst anlegen` (Build-Datei, Ordnerstruktur, ein lauffähiger Minimal-Build + Test) und
    danach die ersten Funktionen als getrennte Aufgaben mit `— Nach: T-1`.
-   Läuft die Sitzung ohne Nutzer: nur `T-1 [ask] Projektziel und Stack festlegen` mit diesen Fragen anlegen.
+   Angaben, die der Nutzer schon im Aufruf macht, gelten als Antworten; nur Fehlendes fragen (oder ohne erreichbaren
+   Nutzer als Annahme im Bericht nennen). Gibt es gar keine Angaben und keinen Nutzer: nur
+   `T-1 [ask] Projektziel und Stack festlegen` mit diesen Fragen anlegen.
    Hat das Remote noch keinen Branch: Haupt-Branch `main` nennen (`git branch -M main`) und mit `-u` pushen.
 3. **Dateien anlegen:**
    - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären, oder

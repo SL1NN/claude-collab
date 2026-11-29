@@ -171,6 +171,10 @@ function preEdit(input) {
   while (!fs.existsSync(dir) && path.dirname(dir) !== dir) dir = path.dirname(dir);
   const root = repoRoot(dir);
   if (!root) return;
+  const rel = path.relative(root, abs).replace(/\\/g, '/');
+  const isCollab = fs.existsSync(path.join(root, '.collab'));
+  // Writing .collab/ or CLAUDE.md in a repo without .collab is /collab:init itself: no "run init" hint.
+  if (!isCollab && (rel.startsWith('.collab/') || rel === 'CLAUDE.md')) return;
   // First edit in a repo the session did not start in: hand over what SessionStart would have.
   const ctx = markSeen(input, root) ? repoContext(root, input, true) : '';
   const emit = (extra) => {
@@ -179,9 +183,8 @@ function preEdit(input) {
     if (text) h.additionalContext = text;
     if (Object.keys(h).length > 1) out({ hookSpecificOutput: h });
   };
-  const rel = path.relative(root, abs).replace(/\\/g, '/');
   // Shared coordination/rule files are edited by everyone through the skills (init edits CLAUDE.md without a claim).
-  if (!fs.existsSync(path.join(root, '.collab')) || rel.startsWith('..') || rel.startsWith('.collab/') || rel === 'CLAUDE.md') return emit({});
+  if (!isCollab || rel.startsWith('..') || rel.startsWith('.collab/') || rel === 'CLAUDE.md') return emit({});
 
   const me = instanceId(root, input.session_id);
   const claims = loadClaims(root);

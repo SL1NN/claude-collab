@@ -9,7 +9,10 @@ argument-hint: "[loop]"
 1. `git pull --ff-only`. Hast du schon einen eigenen Claim: zuerst den fertig machen (weiter bei 4).
 2. In `.collab/TASKS.md` unter "Offen" die erste `[auto]`-Aufgabe wählen, die
    - von keinem aktiven Claim belegt ist (verwaiste Claims mit Heartbeat älter als 24h zählen nicht),
-   - mit ihrem "Bereich" keinen Pfad eines aktiven fremden Claims überschneidet.
+   - mit ihrem "Bereich" keinen Pfad eines aktiven fremden Claims überschneidet,
+   - deren `— Nach: T-<n>`-Vorgänger erledigt **und im Haupt-Branch angekommen** sind (PR gemergt). Steht der
+     Vorgänger unter "Erledigt", sein PR ist aber noch offen: Aufgabe überspringen. Bereiche, die sich nur mit
+     Vorgängern überschneiden, sind dadurch kein Problem.
    Keine passende Aufgabe: melden, welche `[ask]`-Fragen offen sind, und stoppen.
 3. Aufgabe claimen genau wie im Skill `/collab:claim`, Schritte 1–6 (Claim pushen, bevor Code geändert wird).
    Dessen Schlussbericht entfällt, direkt weiter mit 4.
