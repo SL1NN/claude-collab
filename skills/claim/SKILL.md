@@ -15,7 +15,8 @@ Deine Instanz-ID steht im SessionStart-Kontext ("Deine Instanz-ID"). Fehlt sie, 
      die Aufgabe schreiben, auf `[auto]` setzen und weitermachen),
    - in `.collab/claims/` ein nicht verwaister Claim (Heartbeat jünger als 24h) dieselbe Aufgabe hat.
 3. **Pfade bestimmen:** Code lesen, nicht raten. Alle Dateien/Ordner auflisten, die du voraussichtlich änderst
-   oder anlegst. Ordner mit `/` am Ende, `*` passt innerhalb eines Pfadsegments. Eng, aber vollständig.
+   oder anlegst, außer den Release-Dateien aus `.collab/RULES.md` (die ändert man nie auf dem Arbeits-Branch).
+   Ordner mit `/` am Ende, `*` passt innerhalb eines Pfadsegments. Eng, aber vollständig.
    Überschneidung mit einem aktiven fremden Claim: dem Nutzer melden und nicht claimen, außer er sagt ja.
 4. **Claim-Datei** `.collab/claims/<instanz-id>.md` genau in diesem Format (der Hook liest es):
    ```markdown

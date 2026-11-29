@@ -38,6 +38,7 @@ erste Aufgaben ab.
 | `/collab:handoff` | Stand in HANDOFF.md und Claim festhalten, pushen |
 | `/collab:done` | Aufgabe abschließen: TASKS abhaken, Claim löschen, PR |
 | `/collab:task <text>` | Aufgabe anlegen oder `[ask]`-Frage beantworten (`T-<n> <antwort>`) |
+| `/collab:merge <PR...>` | nur auf deinen Befehl: PRs mergen, danach Version/Changelog auf main erhöhen |
 
 ## Was automatisch passiert (Hooks)
 

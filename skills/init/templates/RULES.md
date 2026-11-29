@@ -42,4 +42,14 @@ Datei umbenennen auf die eigene Instanz-ID, Felder aktualisieren, `HANDOFF.md` d
 ## Merge-Regeln
 
 <!-- Anpassbar, z. B. "[auto]-Aufgaben dürfen nach grünen Tests direkt nach main". Bis dahin gilt verbindlich die Regel unten. -->
-- Änderungen gehen per Pull Request nach `main`. Ein Mensch merged.
+- Änderungen gehen per Pull Request nach `main`. Ein Mensch merged (selbst oder per `/collab:merge`).
+
+## Release-Dateien
+
+Dateien, die fast jede Aufgabe ändern würde (Versionsnummer, Changelog). Sie werden **nie auf einem Arbeits-Branch**
+geändert und nie geclaimt, sonst blockieren sich parallele Aufgaben und jeder zweite PR hat einen Konflikt.
+Stattdessen steht im PR `Version: patch|minor|major` (bzw. der Changelog-Text), und erhöht wird erst **nach dem
+Merge** auf dem Haupt-Branch, ein eigener Commit pro gemergtem PR (`/collab:merge` macht das automatisch).
+
+<!-- Von /collab:init aus den Projektregeln befüllt. Leer = keine Release-Dateien. -->
+- keine

@@ -22,6 +22,10 @@ Hinweise des Nutzers: $ARGUMENTS
    - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären, oder
      (ohne Nutzer) den Default lassen und das im Bericht sagen. Den `<!-- Anpassbar … -->`-Kommentar entfernen,
      sobald die Regel feststeht; sonst stehen lassen.
+   - Abschnitt "Release-Dateien" in RULES.md: Verlangen die Projektregeln (CLAUDE.md, CONTRIBUTING) bei jeder
+     Änderung eine Versionserhöhung oder einen Changelog-Eintrag, diese Dateien samt Regel dort eintragen
+     (z. B. "`gradle.properties` → `mod_version`: Feature = minor, Fix = patch") und in CLAUDE.md bei der
+     Versionsregel ergänzen: "Erhöht wird erst nach dem Merge, siehe `.collab/RULES.md` → Release-Dateien."
    - `.collab/TASKS.md` aus `templates/TASKS.md`, gefüllt mit den gefundenen Aufgaben (Schritt 4).
    - `.collab/HANDOFF.md` aus `templates/HANDOFF.md`, "Projektstand" mit dem füllen, was du in Schritt 2
      gelernt hast (Build, Tests, bekannte Baustellen). Kurz.

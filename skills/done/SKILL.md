@@ -7,8 +7,10 @@ description: Schließt die eigene geclaimte Aufgabe ab – Abnahmekriterium und 
 
 1. Prüfen, dass das "Fertig wenn"-Kriterium erfüllt ist und Build/Tests laufen. Wenn nicht: nicht abschließen,
    stattdessen `/collab:handoff`.
-2. Arbeits-Branch committen und pushen. PR öffnen (`gh pr create`), außer `.collab/RULES.md` erlaubt direktes
-   Mergen. Die PR-Beschreibung nennt `T-<n>`.
+2. Release-Dateien (siehe `.collab/RULES.md`) dürfen im Branch nicht geändert sein, sonst zurücksetzen.
+   Arbeits-Branch committen und pushen. PR öffnen (`gh pr create`), außer `.collab/RULES.md` erlaubt direktes
+   Mergen. Die PR-Beschreibung nennt `T-<n>` und, falls es Release-Dateien gibt, `Version: patch|minor|major`
+   nach der Projektregel.
 3. Auf dem Haupt-Branch (vorher `git pull --ff-only`):
    - `.collab/TASKS.md`: Aufgabe von "Offen" nach "Erledigt" verschieben, `[x]` setzen, PR-Link oder Commit anhängen.
      Entdeckte Folgearbeiten als neue Aufgaben eintragen (nächste freie ID, `[auto]` oder `[ask]` mit Frage).
