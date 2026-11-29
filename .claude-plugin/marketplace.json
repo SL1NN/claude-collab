@@ -1,0 +1,13 @@
+{
+  "name": "collab",
+  "description": "Koordination mehrerer Claude-Instanzen über ein Git-Repo.",
+  "owner": { "name": "SL1NN", "url": "https://github.com/SL1NN" },
+  "plugins": [
+    {
+      "name": "collab",
+      "description": "Koordiniert mehrere Claude-Instanzen über ein Git-Repo.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

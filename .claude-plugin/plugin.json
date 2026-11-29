@@ -1,0 +1,7 @@
+{
+  "name": "collab",
+  "description": "Koordiniert mehrere Claude-Instanzen/Accounts über ein Git-Repo: Regeln, Aufgabenliste mit [auto]/[ask], Claims mit betroffenen Pfaden, laufender Handoff.",
+  "author": { "name": "SL1NN", "url": "https://github.com/SL1NN" },
+  "repository": "https://github.com/SL1NN/claude-collab",
+  "license": "MIT"
+}

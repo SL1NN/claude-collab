@@ -1,0 +1,39 @@
+# Zusammenarbeitsregeln
+
+Diese Regeln gelten für jede Claude-Instanz (und jeden Menschen), die an diesem Repo arbeitet.
+Projektspezifische Regeln (Stil, Tests, Architektur) stehen in `CLAUDE.md`.
+
+## Ablauf pro Aufgabe
+
+1. **Synchronisieren:** `git pull --ff-only` vor dem Claimen. Der SessionStart-Hook macht das automatisch.
+2. **Claimen:** Claim-Datei `.collab/claims/<instanz-id>.md` anlegen, mit Aufgabe und allen voraussichtlich
+   betroffenen Dateien/Ordnern. Committen und **sofort pushen**. Erst danach Code anfassen.
+   - Wird der Push abgelehnt: `git pull --rebase`, prüfen ob jemand anderes dieselbe Aufgabe oder
+     überlappende Pfade geclaimt hat. Wenn ja: eigenen Claim zurückziehen und andere Aufgabe wählen.
+3. **Arbeiten:** auf dem Branch aus dem Claim (`collab/<task-id>-<kurzname>`). Nur in den geclaimten Pfaden.
+   Kommt ein Pfad hinzu: Claim ergänzen und pushen, bevor die Datei geändert wird.
+   Pfade im Claim einer anderen Instanz nicht ändern, außer der Claim ist verwaist (siehe unten).
+4. **Heartbeat:** bei jedem Commit `heartbeat:` im Claim auf die aktuelle Zeit (ISO 8601, UTC) setzen.
+5. **Abschließen:** Aufgabe in `TASKS.md` nach "Erledigt" verschieben, `HANDOFF.md` aktualisieren,
+   Claim-Datei löschen, committen, pushen, PR öffnen (oder mergen, falls unten erlaubt).
+6. **Unterbrechen:** `HANDOFF.md` aktualisieren (Stand, nächster Schritt) und pushen. Claim bleibt,
+   bis die Aufgabe fertig ist oder bewusst freigegeben wird.
+
+## Aufgaben-Kennzeichnung
+
+- `[auto]`: Ziel und Abnahmekriterium sind klar. Darf ohne Rückfrage autonom erledigt werden.
+- `[ask]`: Es gibt offene Fragen (stehen direkt bei der Aufgabe). Nicht anfangen, bis ein Mensch sie beantwortet
+  und die Aufgabe auf `[auto]` gesetzt hat.
+- Wer während einer `[auto]`-Aufgabe auf eine echte Entscheidungsfrage stößt: Frage in die Aufgabe schreiben,
+  Aufgabe auf `[ask]` setzen, Claim freigeben, Handoff aktualisieren.
+- Neue Erkenntnisse/Folgearbeiten als neue Aufgabe mit nächster freier ID `T-<n>` eintragen.
+
+## Verwaiste Claims
+
+Ein Claim, dessen `heartbeat` älter als 24 Stunden ist, gilt als verwaist. Er darf übernommen werden:
+Datei umbenennen auf die eigene Instanz-ID, Felder aktualisieren, `HANDOFF.md` des Vorgängers lesen.
+
+## Merge-Regeln
+
+<!-- Anpassen: z. B. "Nur per PR, ein Mensch merged" oder "[auto]-Aufgaben dürfen nach grünen Tests direkt nach main" -->
+- Änderungen gehen per Pull Request nach `main`. Ein Mensch merged.
