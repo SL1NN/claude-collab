@@ -20,7 +20,7 @@ Hinweise des Nutzers: $ARGUMENTS
    `TODO`/`FIXME` im Code. Nur so tief wie nötig.
 3. **Dateien anlegen:**
    - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären, oder
-     (ohne Nutzer) den Default lassen und das im Bericht sagen. Den `<!-- Anpassen … -->`-Kommentar entfernen,
+     (ohne Nutzer) den Default lassen und das im Bericht sagen. Den `<!-- Anpassbar … -->`-Kommentar entfernen,
      sobald die Regel feststeht; sonst stehen lassen.
    - `.collab/TASKS.md` aus `templates/TASKS.md`, gefüllt mit den gefundenen Aufgaben (Schritt 4).
    - `.collab/HANDOFF.md` aus `templates/HANDOFF.md`, "Projektstand" mit dem füllen, was du in Schritt 2

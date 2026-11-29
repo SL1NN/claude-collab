@@ -11,9 +11,10 @@ argument-hint: "[loop]"
    - von keinem aktiven Claim belegt ist (verwaiste Claims mit Heartbeat älter als 24h zählen nicht),
    - mit ihrem "Bereich" keinen Pfad eines aktiven fremden Claims überschneidet.
    Keine passende Aufgabe: melden, welche `[ask]`-Fragen offen sind, und stoppen.
-3. Aufgabe claimen genau wie im Skill `/collab:claim` beschrieben (Claim pushen, bevor Code geändert wird).
+3. Aufgabe claimen genau wie im Skill `/collab:claim`, Schritte 1–6 (Claim pushen, bevor Code geändert wird).
+   Dessen Schlussbericht entfällt, direkt weiter mit 4.
 4. Aufgabe erledigen, bis das "Fertig wenn"-Kriterium erfüllt und geprüft ist (Tests/Build laufen lassen).
-   Bei jedem Commit `heartbeat` im Claim aktualisieren.
+   Heartbeat nach `.collab/RULES.md` (bei langer Arbeit alle ~8 h auf dem Haupt-Branch), nicht bei jedem Commit.
    Taucht eine echte Entscheidungsfrage auf, die Code und Regeln nicht beantworten: nicht raten.
    Frage in die Aufgabe schreiben, auf `[ask]` setzen, `/collab:handoff` ausführen, Claim löschen, pushen, stoppen.
 5. Abschließen genau wie im Skill `/collab:done` beschrieben.

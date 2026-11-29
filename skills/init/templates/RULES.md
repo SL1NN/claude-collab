@@ -13,7 +13,8 @@ Projektspezifische Regeln (Stil, Tests, Architektur) stehen in `CLAUDE.md`.
 3. **Arbeiten:** auf dem Branch aus dem Claim (`collab/<task-id>-<kurzname>`). Nur in den geclaimten Pfaden.
    Kommt ein Pfad hinzu: Claim ergänzen und pushen, bevor die Datei geändert wird.
    Pfade im Claim einer anderen Instanz nicht ändern, außer der Claim ist verwaist (siehe unten).
-4. **Heartbeat:** bei jedem Commit `heartbeat:` im Claim auf die aktuelle Zeit (ISO 8601, UTC) setzen.
+4. **Heartbeat:** der Claim liegt auf dem Haupt-Branch. `heartbeat:` (ISO 8601, UTC) bei jedem Handoff aktualisieren und
+   bei langer Arbeit spätestens alle ~8 Stunden als eigener Mini-Commit auf dem Haupt-Branch pushen. Nicht bei jedem Arbeits-Commit.
 5. **Abschließen:** Aufgabe in `TASKS.md` nach "Erledigt" verschieben, `HANDOFF.md` aktualisieren,
    Claim-Datei löschen, committen, pushen, PR öffnen (oder mergen, falls unten erlaubt).
 6. **Unterbrechen:** `HANDOFF.md` aktualisieren (Stand, nächster Schritt) und pushen. Claim bleibt,
@@ -38,5 +39,5 @@ Datei umbenennen auf die eigene Instanz-ID, Felder aktualisieren, `HANDOFF.md` d
 
 ## Merge-Regeln
 
-<!-- Anpassen: z. B. "Nur per PR, ein Mensch merged" oder "[auto]-Aufgaben dürfen nach grünen Tests direkt nach main" -->
+<!-- Anpassbar, z. B. "[auto]-Aufgaben dürfen nach grünen Tests direkt nach main". Bis dahin gilt verbindlich die Regel unten. -->
 - Änderungen gehen per Pull Request nach `main`. Ein Mensch merged.
