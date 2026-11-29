@@ -9,7 +9,9 @@ argument-hint: "[optional: Hinweise zu Projektregeln]"
 Die Vorlagen liegen im Ordner `templates/` neben dieser Datei (Basisverzeichnis des Skills).
 Hinweise des Nutzers: $ARGUMENTS
 
-1. **Prüfen:** Ist das Arbeitsverzeichnis ein Git-Repo mit Remote? Wenn nein: dem Nutzer sagen und stoppen.
+1. **Prüfen:** Zielrepo ist das Repo, das der Nutzer nennt, sonst das Arbeitsverzeichnis. Alle folgenden Befehle
+   dort ausführen. Ist es kein Git-Repo mit Remote: dem Nutzer sagen und stoppen (Hinweis: `git init`, Remote
+   anlegen, z. B. `gh repo create`, dann erneut `/collab:init`).
    Existiert `.collab/` schon: nichts überschreiben, nur fehlende Dateien ergänzen und berichten.
    Uncommittete Änderungen vorhanden: dem Nutzer melden und fragen, ob trotzdem weiter.
    Keine Git-Identität (`git config user.email` leer): dem Nutzer melden und fragen, welche er nutzen will.
@@ -18,6 +20,14 @@ Hinweise des Nutzers: $ARGUMENTS
 2. **Projekt verstehen** (bei bestehenden Projekten): README, Build-/Test-Konfiguration, Ordnerstruktur,
    vorhandene `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING.md`, offene GitHub-Issues (`gh issue list`, falls verfügbar),
    `TODO`/`FIXME` im Code. Nur so tief wie nötig.
+   **Leeres oder fast leeres Repo** (keine Commits oder nur README/LICENSE/.gitignore): Es gibt nichts abzuleiten.
+   Den Nutzer fragen: Was soll das Projekt tun? Sprache/Stack/Plattform? Wie wird gebaut und getestet?
+   Gibt es Vorgaben (Stil, Lizenz, Ziel-Version)? Die Antworten sind die Grundlage für `CLAUDE.md` (als
+   Projektregeln, klar als "vereinbart, noch kein Code" markiert) und für die ersten Aufgaben, z. B.
+   `T-1 [auto] Projektgerüst anlegen` (Build-Datei, Ordnerstruktur, ein lauffähiger Minimal-Build + Test) und
+   danach die ersten Funktionen als getrennte Aufgaben mit `— Nach: T-1`.
+   Läuft die Sitzung ohne Nutzer: nur `T-1 [ask] Projektziel und Stack festlegen` mit diesen Fragen anlegen.
+   Hat das Remote noch keinen Branch: Haupt-Branch `main` nennen (`git branch -M main`) und mit `-u` pushen.
 3. **Dateien anlegen:**
    - `.collab/RULES.md` aus `templates/RULES.md`. Den Abschnitt "Merge-Regeln" mit dem Nutzer klären, oder
      (ohne Nutzer) den Default lassen und das im Bericht sagen. Den `<!-- Anpassbar … -->`-Kommentar entfernen,

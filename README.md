@@ -44,7 +44,7 @@ erste Aufgaben ab.
 
 - **Sitzungsstart:** `git pull --ff-only`, dann bekommt Claude Instanz-ID, aktive Claims (verwaiste markiert),
   offene Aufgaben und HANDOFF.md in den Kontext.
-- **Vor jedem Edit:** Rückfrage, wenn die Datei im Claim einer anderen Instanz liegt oder man selbst noch keinen
+- **Vor jedem Edit:** Liegt die Datei in einem anderen Repo als dem Startordner, bekommt Claude beim ersten Edit dort einmalig dessen Kontext (bzw. den Hinweis auf `/collab:init`). Rückfrage, wenn die Datei im Claim einer anderen Instanz liegt oder man selbst noch keinen
   Claim hat. Hinweis, wenn die Datei nicht im eigenen Claim steht.
 - **Beim Beenden:** einmalige Erinnerung, wenn Code geändert wurde, HANDOFF.md aber älter ist.
 

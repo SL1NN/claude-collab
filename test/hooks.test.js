@@ -12,9 +12,11 @@ const ME = 'me@test-host';
 const now = new Date().toISOString();
 const old = new Date(Date.now() - 48 * 3600e3).toISOString();
 
+let SID = 'none';
+function newSession() { SID = 'test' + process.pid + Math.random().toString(36).slice(2, 8); }
 function run(event, input) {
   const r = spawnSync(process.execPath, [HOOK, event], {
-    input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, COLLAB_INSTANCE: ME },
+    input: JSON.stringify({ session_id: SID, ...input }), encoding: 'utf8', env: { ...process.env, COLLAB_INSTANCE: ME },
   });
   assert.strictEqual(r.status, 0, r.stderr);
   return r.stdout ? JSON.parse(r.stdout) : null;
@@ -25,6 +27,7 @@ function claim(task, paths, beat = now) {
 }
 
 function setup() {
+  newSession();
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-'));
   const g = (...a) => execFileSync('git', a, { cwd: repo, stdio: 'ignore' });
   g('init', '-q');
@@ -50,7 +53,7 @@ test('pathMatches', () => {
 
 test('session-start lists claims, open tasks and handoff', () => {
   const repo = setup();
-  const ctx = run('session-start', { cwd: repo, session_id: 's' }).hookSpecificOutput.additionalContext;
+  const ctx = run('session-start', { cwd: repo }).hookSpecificOutput.additionalContext;
   assert.match(ctx, /`me@test-host`/);
   assert.match(ctx, /other@x: T-1 A/);
   assert.match(ctx, /ghost@x \(VERWAIST/);
@@ -62,6 +65,7 @@ test('session-start lists claims, open tasks and handoff', () => {
 });
 
 test('session-start suggests init in repo without .collab', () => {
+  newSession();
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-'));
   execFileSync('git', ['init', '-q'], { cwd: repo });
   assert.match(run('session-start', { cwd: repo }).hookSpecificOutput.additionalContext, /collab:init/);
@@ -69,6 +73,7 @@ test('session-start suggests init in repo without .collab', () => {
 
 test('pre-edit: foreign claim asks, no own claim asks, own path silent, outside path informs', () => {
   const repo = setup();
+  run('session-start', { cwd: repo });
   const edit = (f) => run('pre-edit', { cwd: repo, tool_input: { file_path: path.join(repo, f) } });
   assert.strictEqual(edit('src/a/f.js').hookSpecificOutput.permissionDecision, 'ask');
   assert.match(edit('src/b/g.js').hookSpecificOutput.permissionDecisionReason, /keinen Claim/);
@@ -95,6 +100,40 @@ test('stop: reminds once when code is newer than HANDOFF.md', () => {
   assert.strictEqual(run('stop', { cwd: repo, stop_hook_active: true }), null);
   fs.appendFileSync(path.join(repo, '.collab', 'HANDOFF.md'), 'neu\n');
   assert.strictEqual(run('stop', { cwd: repo }), null);
+});
+
+test('pre-edit in a repo outside the start folder hands over its context once', () => {
+  const repo = setup();
+  const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-start-')); // not a git repo
+  assert.strictEqual(run('session-start', { cwd: elsewhere }), null);
+  const edit = (f) => run('pre-edit', { cwd: elsewhere, tool_input: { file_path: path.join(repo, f) } });
+  const first = edit('src/new/dir/x.js').hookSpecificOutput; // folder does not exist yet
+  assert.strictEqual(first.permissionDecision, 'ask');
+  assert.match(first.additionalContext, /nicht der Startordner/);
+  assert.match(first.additionalContext, /other@x: T-1 A/);
+  assert.match(first.additionalContext, /Stand X/);
+  const second = edit('src/b/g.js').hookSpecificOutput;
+  assert.strictEqual(second.permissionDecision, 'ask');
+  assert.strictEqual(second.additionalContext, undefined);
+
+  // stop reminds for that repo too, although the session started elsewhere
+  fs.writeFileSync(path.join(repo, '.collab', 'claims', ME + '.md'), claim('T-3 C', ['src/b/']));
+  const past = new Date(Date.now() - 60e3);
+  fs.utimesSync(path.join(repo, '.collab', 'HANDOFF.md'), past, past);
+  fs.writeFileSync(path.join(repo, 'src', 'a', 'f.js'), '2');
+  assert.strictEqual(run('stop', { cwd: elsewhere }).decision, 'block');
+});
+
+test('pre-edit in a non-collab repo outside the start folder suggests init once', () => {
+  newSession();
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-plain-'));
+  execFileSync('git', ['init', '-q'], { cwd: repo });
+  const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-start-'));
+  const edit = () => run('pre-edit', { cwd: elsewhere, tool_input: { file_path: path.join(repo, 'a.txt') } });
+  const first = edit().hookSpecificOutput;
+  assert.match(first.additionalContext, /noch nicht für collab eingerichtet.*collab:init/);
+  assert.strictEqual(first.permissionDecision, undefined);
+  assert.strictEqual(edit(), null);
 });
 
 test('hook never fails on garbage input', () => {
