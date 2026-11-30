@@ -56,11 +56,30 @@ function parseClaim(text, file) {
   return claim;
 }
 
+// Claims, tasks and handoff live on the main branch. On a work branch the checkout holds a stale copy,
+// so read them from the last fetched origin main instead (origin/HEAD).
+function mainRef(root) {
+  const ref = git(root, ['rev-parse', '--abbrev-ref', 'origin/HEAD']);
+  if (!ref || ref === 'origin/HEAD') return null;
+  return ref === 'origin/' + git(root, ['rev-parse', '--abbrev-ref', 'HEAD']) ? null : ref;
+}
+
+function readCollab(root, rel) {
+  const ref = mainRef(root);
+  if (!ref) return read(path.join(root, '.collab', rel));
+  return git(root, ['show', `${ref}:.collab/${rel}`]);
+}
+
 function loadClaims(root) {
-  const dir = path.join(root, '.collab', 'claims');
+  const ref = mainRef(root);
   let names = [];
-  try { names = fs.readdirSync(dir).filter((n) => n.endsWith('.md')); } catch { return []; }
-  return names.map((n) => parseClaim(read(path.join(dir, n)) || '', path.join(dir, n)));
+  if (ref) {
+    names = (git(root, ['ls-tree', '--name-only', ref, '--', '.collab/claims/']) || '').split(/\r?\n/)
+      .filter((n) => n.endsWith('.md')).map((n) => path.basename(n));
+  } else {
+    try { names = fs.readdirSync(path.join(root, '.collab', 'claims')).filter((n) => n.endsWith('.md')); } catch { return []; }
+  }
+  return names.map((n) => parseClaim(readCollab(root, 'claims/' + n) || '', path.join(root, '.collab', 'claims', n)));
 }
 
 // Path entries are repo-relative files or folders; "*" inside an entry matches within one segment.
@@ -112,20 +131,21 @@ function repoContext(root, input, foreign) {
   }
 
   // Fetch other instances' claims first; ff-only so local work is never rewritten.
-  const pulled = git(root, ['pull', '--ff-only', '--quiet'], 20000) !== null;
+  // On main: pull. On a work branch: fetch only, claims are then read from origin main (see mainRef).
+  const pulled = git(root, mainRef(root) ? ['fetch', '--quiet'] : ['pull', '--ff-only', '--quiet'], 20000) !== null;
 
   const me = instanceId(root, input.session_id);
   const claims = loadClaims(root);
   const mine = claims.filter((c) => c.id === me || c.instance === me);
   const others = claims.filter((c) => !mine.includes(c));
-  const tasks = openTasks(read(path.join(collab, 'TASKS.md')));
+  const tasks = openTasks(readCollab(root, 'TASKS.md'));
   const claimedTasks = new Set(claims.filter((c) => !c.stale).map((c) => (c.task || '').split(/\s/)[0]));
 
   const lines = [];
   lines.push(`# collab: Mehrinstanz-Projekt${where}`);
   if (foreign) lines.push(`Git- und collab-Befehle für dieses Repo in \`${root}\` ausführen.`);
   lines.push(`Deine Instanz-ID: \`${me}\`. Deine Claim-Datei: \`.collab/claims/${me}.md\`.`);
-  if (!pulled) lines.push('WARNUNG: `git pull --ff-only` ist fehlgeschlagen (offline, leeres Repo oder divergiert). Claims anderer Instanzen sind evtl. nicht aktuell. Vor dem Claimen manuell synchronisieren.');
+  if (!pulled) lines.push('WARNUNG: `git pull --ff-only` bzw. `git fetch` ist fehlgeschlagen (offline, leeres Repo oder divergiert). Claims anderer Instanzen sind evtl. nicht aktuell. Vor dem Claimen manuell synchronisieren.');
   lines.push('Halte dich an `.collab/RULES.md`. Vor jeder Code-Änderung: Aufgabe claimen (/collab:claim oder /collab:next). Vor dem Aufhören: /collab:handoff oder /collab:done.');
   lines.push('Neue Arbeitswünsche des Nutzers ("lass uns X einbauen", "als Nächstes Y", "mach Z"), die nicht schon als Aufgabe in TASKS.md stehen: NICHT direkt coden. Erst mit /collab:task als Aufgabe(n) eintragen, in unabhängige Aufgaben zerlegt, und pushen. Will der Nutzer sofort loslegen, danach die erste Aufgabe claimen und bearbeiten.');
   lines.push('');
@@ -136,7 +156,7 @@ function repoContext(root, input, foreign) {
   }
   if (mine.length) {
     lines.push('');
-    lines.push('## Dein eigener offener Claim (aus früherer Sitzung mit gleicher ID)');
+    lines.push('## Dein offener Claim (diese Sitzung oder eine frühere mit gleicher ID)');
     for (const c of mine) lines.push(`- ${c.task || '?'} | Pfade: ${c.paths.join(', ')}`);
   }
   lines.push('');
@@ -146,7 +166,7 @@ function repoContext(root, input, foreign) {
     const id = (t.match(/\b(T-\d+)\b/) || [])[1];
     lines.push(t + (id && claimedTasks.has(id) ? '  ← bereits geclaimt' : ''));
   }
-  const handoff = read(path.join(collab, 'HANDOFF.md'));
+  const handoff = readCollab(root, 'HANDOFF.md');
   if (handoff) {
     lines.push('');
     lines.push('## HANDOFF.md');

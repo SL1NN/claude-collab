@@ -137,6 +137,41 @@ test('pre-edit in a non-collab repo outside the start folder suggests init once'
   assert.strictEqual(edit(), null);
 });
 
+test('on a work branch, claims pushed to main after branching are seen', () => {
+  newSession();
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'collab-remote-'));
+  const sh = (cwd, ...a) => execFileSync('git', a, { cwd, stdio: 'ignore' });
+  const remote = path.join(base, 'remote.git');
+  sh(base, 'init', '-q', '--bare', '-b', 'main', remote);
+  const mk = (name) => {
+    const dir = path.join(base, name);
+    sh(base, 'clone', '-q', remote, dir);
+    sh(dir, 'config', 'user.email', 't@t'); sh(dir, 'config', 'user.name', 't');
+    return dir;
+  };
+  const a = mk('a');
+  fs.mkdirSync(path.join(a, '.collab', 'claims'), { recursive: true });
+  fs.writeFileSync(path.join(a, '.collab', 'TASKS.md'), '## Offen\n- [ ] T-1 [auto] A\n');
+  fs.writeFileSync(path.join(a, '.collab', 'claims', '.gitkeep'), '');
+  sh(a, 'add', '-A'); sh(a, 'commit', '-qm', 'init'); sh(a, 'push', '-q', 'origin', 'main');
+  const me = mk('me');
+  sh(me, 'remote', 'set-head', 'origin', 'main');
+  fs.writeFileSync(path.join(me, '.collab', 'claims', ME + '.md'), claim('T-2 Mine', ['src/mine/']));
+  sh(me, 'add', '-A'); sh(me, 'commit', '-qm', 'claim'); sh(me, 'push', '-q', 'origin', 'main');
+  sh(me, 'checkout', '-q', '-b', 'collab/T-2');
+  // another instance claims src/a/ on main after we branched
+  sh(a, 'pull', '-q');
+  fs.writeFileSync(path.join(a, '.collab', 'claims', 'other@x.md'), claim('T-1 A', ['src/a/']));
+  sh(a, 'add', '-A'); sh(a, 'commit', '-qm', 'claim T-1'); sh(a, 'push', '-q', 'origin', 'main');
+
+  const ctx = run('session-start', { cwd: me }).hookSpecificOutput.additionalContext; // fetches
+  assert.match(ctx, /other@x: T-1 A/);
+  assert.doesNotMatch(ctx, /WARNUNG/);
+  const edit = (f) => run('pre-edit', { cwd: me, tool_input: { file_path: path.join(me, f) } });
+  assert.match(edit('src/a/x.js').hookSpecificOutput.permissionDecisionReason, /Claim von other@x/);
+  assert.strictEqual(edit('src/mine/y.js'), null);
+});
+
 test('hook never fails on garbage input', () => {
   const r = spawnSync(process.execPath, [HOOK, 'pre-edit'], { input: 'not json', encoding: 'utf8' });
   assert.strictEqual(r.status, 0);
