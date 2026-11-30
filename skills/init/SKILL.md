@@ -46,12 +46,24 @@ Hinweise des Nutzers: $ARGUMENTS
    - `CLAUDE.md`: Abschnitt aus `templates/CLAUDE-section.md` anhängen (Datei anlegen, falls nicht vorhanden).
      Gibt es noch keine Projektregeln, kurze echte Regeln aus dem Code ableiten (Sprache, Build-/Test-Befehl,
      Konventionen). Nichts erfinden, was der Code nicht zeigt.
+   - `.claude/settings.json`: damit jeder, der das Repo in Claude Code öffnet, das Plugin angeboten bekommt.
+     Existiert die Datei, nur diese zwei Schlüssel ergänzen und alles andere unverändert lassen:
+     ```json
+     {
+       "extraKnownMarketplaces": {
+         "collab": { "source": { "source": "github", "repo": "SL1NN/claude-collab" } }
+       },
+       "enabledPlugins": { "collab@collab": true }
+     }
+     ```
+     Wird `.claude/` von `.gitignore` ausgeschlossen: `!.claude/settings.json` ergänzen (nie `settings.local.json`).
 4. **Aufgaben ableiten:** fortlaufende IDs `T-1`, `T-2`, ... im Format aus `TASKS.md`.
    `[auto]` nur, wenn Ziel, betroffene Pfade und Abnahmekriterium ohne Rückfrage klar sind.
    Sonst `[ask]` mit konkreter offener Frage. Lieber wenige gute Aufgaben als viele vage.
    Bereiche so schneiden, dass Aufgaben parallel bearbeitbar sind (wenig Pfad-Überschneidung).
-5. **Commit & Push:** `git add .collab CLAUDE.md`, Commit "collab: init", pushen. Ist Push nach `main` nicht
-   erlaubt: Branch `collab/init` und PR.
-6. **Bericht:** angelegte Dateien, Anzahl Aufgaben [auto]/[ask], offene Fragen an den Nutzer, und dass jeder
-   weitere Account das Plugin installieren muss:
+5. **Commit & Push:** `git add .collab CLAUDE.md .claude/settings.json` (ggf. `.gitignore`), Commit "collab: init",
+   pushen. Ist Push nach `main` nicht erlaubt: Branch `collab/init` und PR.
+6. **Bericht:** angelegte Dateien, Anzahl Aufgaben [auto]/[ask], offene Fragen an den Nutzer, und dass weitere
+   Accounts beim Öffnen des Repos in Claude Code gefragt werden, ob sie das Plugin installieren (Voraussetzung:
+   Lesezugriff auf `SL1NN/claude-collab`). Von Hand geht es mit
    `/plugin marketplace add SL1NN/claude-collab`, dann `/plugin install collab@collab`.

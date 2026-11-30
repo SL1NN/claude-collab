@@ -11,7 +11,11 @@ Kein Server, keine Datenbank.
 /plugin install collab@collab
 ```
 
-Voraussetzungen: `git` und `node` im PATH, Push-Rechte auf das Projekt-Repo. Für PRs optional `gh`.
+Voraussetzungen: `git` und `node` im PATH, Push-Rechte auf das Projekt-Repo, Lesezugriff auf dieses Repo.
+Für PRs optional `gh`.
+
+Einfacher: Ein mit `/collab:init` eingerichtetes Repo enthält `.claude/settings.json` mit Marktplatz und Plugin.
+Wer das Repo in Claude Code öffnet, wird gefragt, ob er das Plugin installieren will.
 
 ## Im Projekt einrichten
 
